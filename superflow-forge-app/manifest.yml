@@ -1,0 +1,56 @@
+modules:
+  # Web trigger - receives complaints from external systems
+  webtrigger:
+    - key: complaint-receiver
+      function: complaintHandler
+
+  # Jira event listeners - react to issue changes
+  trigger:
+    - key: jira-issue-updated
+      function: jiraEventHandler
+      events:
+        - avi:jira:updated:issue
+    - key: jira-issue-commented
+      function: jiraEventHandler
+      events:
+        - avi:jira:created:comment
+
+  # NOTE: LLM module requires EAP approval. Once approved, uncomment below:
+  # llm:
+  #   - key: superflow-cognitive-layer
+  #     model:
+  #       - claude
+
+  # Function declarations
+  function:
+    - key: complaintHandler
+      handler: index.handleComplaint
+    - key: jiraEventHandler
+      handler: index.handleJiraEvent
+
+# Required permissions for Jira, Confluence, and AI APIs
+permissions:
+  scopes:
+    - read:confluence-content.all
+    - read:confluence-content.summary
+    - read:confluence-space.summary
+    - read:page:confluence
+    - read:space:confluence
+    - write:confluence-content
+    - write:page:confluence
+    - search:confluence
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: "*"
+        # Google Gemini API for external LLM (when @forge/llm unavailable)
+        - address: generativelanguage.googleapis.com
+
+app:
+  id: ari:cloud:ecosystem::app/6a6cb026-c624-4198-97a6-80055a7da8be
+  runtime:
+    name: nodejs20.x
+    memoryMB: 512  # Increased for LLM operations

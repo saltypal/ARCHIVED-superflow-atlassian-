@@ -1,0 +1,21 @@
+{
+  "name": "superflow-forge-app",
+  "version": "2.0.0",
+  "description": "SuperFlow - Generalized organizational agent for Atlassian with Rovo cognitive layer",
+  "main": "src/index.js",
+  "scripts": {
+    "lint": "eslint src/",
+    "deploy": "forge deploy",
+    "install": "forge install",
+    "tunnel": "forge tunnel"
+  },
+  "dependencies": {
+    "@forge/api": "^3.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
